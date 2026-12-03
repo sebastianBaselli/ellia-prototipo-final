@@ -1,0 +1,471 @@
+{
+  "version": "Prototipo final (v2). Borrador, etapa 2: perfil ampliado, consulta propia, guardado en el teléfono y privacidad.",
+  "fuente": "Textos del prototipo de interfaz Ellia (borrador). Los marcadores entre llaves se reemplazan con cifras calculadas por js/calculo.js. Los textos de la conversación están en data/respuestas.json.",
+  "tabs": [
+    "Ellia",
+    "Notificaciones",
+    "Proyecciones",
+    "Historial",
+    "Perfil"
+  ],
+  "volver": "Volver",
+  "acceso": {
+    "lema": "Piensa antes de decidir",
+    "iniciar": "Iniciar sesión",
+    "crear": "Crear cuenta"
+  },
+  "login": {
+    "titulo": "Inicia sesión",
+    "correo": "Correo",
+    "correoEjemplo": "nombre@correo.cl",
+    "contrasena": "Contraseña",
+    "boton": "Iniciar sesión",
+    "sinCuenta": "No hay una cuenta guardada en este teléfono.",
+    "volver": "Volver",
+    "nota": "Ellia guarda tus datos solo en este teléfono, por lo que puedes iniciar sesión aquí con la cuenta que creaste en él.",
+    "olvido": "¿Olvidaste tu contraseña?",
+    "recuperar": {
+      "encabezado": "Recuperar contraseña",
+      "titulo": "¿Olvidaste tu contraseña?",
+      "texto": "Escribe el correo de tu cuenta y te enviaremos un enlace para crear una nueva contraseña.",
+      "boton": "Enviar enlace",
+      "listoTitulo": "Revisa tu correo",
+      "listoTexto": "Si hay una cuenta con ese correo, te llegará un enlace para crear una nueva contraseña.",
+      "listoVolver": "Volver a iniciar sesión"
+    }
+  },
+  "cuenta": {
+    "encabezado": "Crear cuenta",
+    "titulo": "Tus datos de acceso",
+    "nombre": "Nombre de uso",
+    "nombreAyuda": "Cómo quieres que te llame",
+    "correo": "Correo",
+    "correoEjemplo": "nombre@correo.cl",
+    "contrasena": "Contraseña",
+    "confirmar": "Confirmar contraseña",
+    "terminos": "Acepto los {enlace} y declaro ser mayor de edad.",
+    "terminosEnlace": "términos y condiciones",
+    "privacidad": "Acepto la {enlace}.",
+    "privacidadEnlace": "política de privacidad",
+    "boton": "Continuar",
+    "leerTerminos": "Leer los términos y condiciones",
+    "leerPrivacidad": "Leer la política de privacidad"
+  },
+  "perfil": {
+    "encabezado": "Perfil financiero",
+    "continuar": "Continuar",
+    "omitir": "Omitir esta sección",
+    "s1": {
+      "paso": "1 de 5",
+      "titulo": "Tus ingresos",
+      "ingreso": "Ingreso mensual líquido",
+      "ingresoEjemplo": "Por ejemplo, $750.000",
+      "tipo": "Tus ingresos son",
+      "tipos": [
+        "Fijos",
+        "Variables"
+      ],
+      "periodicidad": "Cada cuánto los recibes",
+      "periodicidadAyuda": "Selecciona una opción",
+      "periodicidades": [
+        "Mensual",
+        "Quincenal",
+        "Semanal"
+      ],
+      "segunda": "Segunda fuente de ingresos (opcional)",
+      "segundaAyuda": "Monto mensual"
+    },
+    "s2": {
+      "paso": "2 de 5",
+      "titulo": "Tus compromisos de pago",
+      "tipos": "Tipos de compromiso",
+      "opciones": [
+        "Arriendo",
+        "Servicios básicos e internet",
+        "Telefonía",
+        "Educación",
+        "Otro"
+      ],
+      "otro": "Otro",
+      "otroCual": "¿Cuál?",
+      "otroCualEjemplo": "Por ejemplo, transporte",
+      "montoDe": "Monto mensual de {tipo}",
+      "montoEjemplo": "Por ejemplo, $40.000",
+      "total": "Total mensual de tus compromisos, {total}",
+      "variables": "Gastos variables mensuales (opcional)",
+      "variablesEjemplo": "Por ejemplo, comida fuera o salidas",
+      "agregarOtro": "Agregar otro compromiso"
+    },
+    "s3": {
+      "paso": "3 de 5",
+      "titulo": "Tus cuentas y productos financieros",
+      "pregunta": "¿Qué productos financieros tienes? Puedes marcar varios.",
+      "opciones": [
+        "Cuenta corriente",
+        "Cuenta vista o CuentaRUT",
+        "Cuenta de ahorro",
+        "Tarjeta de crédito",
+        "Línea de crédito",
+        "Crédito de consumo",
+        "Billetera digital o cuenta en una fintech",
+        "Otro"
+      ],
+      "institucion": "Institución (opcional)",
+      "institucionEjemplo": "Nombre del banco o la aplicación",
+      "nota": "Ellia no te pide números de cuenta ni claves.",
+      "sinInstitucion": "Sin institución"
+    },
+    "s4": {
+      "paso": "4 de 5",
+      "titulo": "Tus deudas",
+      "pregunta": "¿Tienes deudas actuales?",
+      "respuestas": [
+        "Sí",
+        "No"
+      ],
+      "tipo": "Tipo de deuda",
+      "tipos": {
+        "Tarjeta de crédito": "Compra en cuotas con tarjeta de crédito",
+        "Línea de crédito": "Línea de crédito",
+        "Crédito de consumo": "Crédito de consumo"
+      },
+      "otraDeuda": "Otra deuda",
+      "adeudado": "Monto total adeudado (opcional)",
+      "cuota": "Cuota mensual comprometida",
+      "cuotaEjemplo": "Por ejemplo, $45.000",
+      "pendientes": "Cantidad de cuotas pendientes (opcional)",
+      "agregar": "Agregar otra deuda",
+      "quitar": "Quitar esta deuda",
+      "deuda": "Deuda {n}"
+    },
+    "s5": {
+      "paso": "5 de 5",
+      "titulo": "Tu objetivo",
+      "objetivo": "Objetivo financiero principal",
+      "objetivoEjemplo": "Por ejemplo, juntar un fondo de emergencia",
+      "plazo": "Plazo estimado para lograrlo",
+      "plazoEjemplo": "Por ejemplo, 12 meses"
+    }
+  },
+  "confirmacion": {
+    "titulo": "Confirma lo que ingresaste",
+    "confirmar": "Confirmar",
+    "corregir": "Corregir",
+    "ingreso": "Ingreso mensual líquido",
+    "tipoIngresos": "Tipo de ingresos",
+    "periodicidad": "Periodicidad",
+    "compromisos": "Compromisos de pago",
+    "montoMensual": "Monto total mensual",
+    "tipoDeuda": "Tipo de deuda",
+    "cuotaMensual": "Cuota mensual",
+    "cuotasPendientes": "Cuotas pendientes",
+    "objetivo": "Objetivo",
+    "plazo": "Plazo",
+    "segunda": "Segunda fuente",
+    "variables": "Gastos variables",
+    "productos": "Productos",
+    "sinDeudas": "Deudas",
+    "ninguna": "No tengo",
+    "totalDeudas": "Total de cuotas mensuales",
+    "total": "Total mensual",
+    "meses": "meses"
+  },
+  "omitir": {
+    "texto": "Si omites esta sección, el apoyo de Ellia será más general y menos preciso.",
+    "omitir": "Omitir de todos modos",
+    "volver": "Volver a la sección"
+  },
+  "autorizacion": {
+    "encabezado": "Autorización",
+    "titulo": "¿Dejas que Ellia conozca tu contexto?",
+    "texto": "Sirve para reconocer cuándo estás por decidir y avisarte. Puedes cambiarla después desde Perfil.",
+    "opciones": [
+      {
+        "id": "general",
+        "titulo": "Autorizo",
+        "detalle": "En general"
+      },
+      {
+        "id": "apps",
+        "titulo": "Autorizo en",
+        "detalle": "Solo en las aplicaciones que elija"
+      },
+      {
+        "id": "no",
+        "titulo": "No autorizo",
+        "detalle": "Solo funciona la consulta"
+      }
+    ],
+    "boton": "Confirmar"
+  },
+  "aplicaciones": {
+    "titulo": "Elige las aplicaciones",
+    "lista": [
+      "Aplicación 1",
+      "Aplicación 2",
+      "Aplicación 3"
+    ],
+    "ayuda": "Selecciona al menos una para continuar.",
+    "boton": "Confirmar",
+    "sinInstituciones": "No indicaste instituciones en tus productos financieros. Escribe las aplicaciones en las que autorizas a Ellia.",
+    "escribir": "Aplicaciones",
+    "escribirEjemplo": "Por ejemplo, la app de tu banco, separadas por coma"
+  },
+  "notificaciones": {
+    "titulo": "Activa las notificaciones",
+    "texto": "Así Ellia puede avisarte antes de que confirmes un crédito o una compra en cuotas.",
+    "activar": "Activar notificaciones",
+    "ahoraNo": "Ahora no"
+  },
+  "permisoSistema": {
+    "titulo": "\"Ellia\" quiere enviarte notificaciones",
+    "texto": "Las notificaciones pueden incluir alertas y sonidos. Se pueden configurar en Ajustes.",
+    "noPermitir": "No permitir",
+    "permitir": "Permitir"
+  },
+  "sinAutorizacion": {
+    "titulo": "Los avisos no estarán disponibles",
+    "texto": "No autorizaste a Ellia a conocer tu contexto, así que actuará solo cuando abras la consulta. Puedes cambiarlo en Perfil.",
+    "boton": "Entendido"
+  },
+  "alerta": {
+    "titulo": "Antes de continuar",
+    "texto": "Estas cuotas comprometerían el {pesoConCuota} de tus ingresos. Revisa la simulación antes de confirmar la compra.",
+    "botones": [
+      "Seguir con la tarea",
+      "Aceptar la alerta",
+      "Ir a Ellia"
+    ],
+    "remitente": "Aviso de Ellia"
+  },
+  "avisos": {
+    "titulo": "Notificaciones",
+    "nivel3": "Nivel 3: Compra en cuotas",
+    "porque": "Porque las cuotas pesan {pesoConCuota} de tus ingresos",
+    "vacioTitulo": "Aún no hay avisos",
+    "vacioTexto": "Aquí verás los avisos que Ellia te envíe, con su nivel y el porqué.",
+    "sinAutTitulo": "Los avisos no están disponibles",
+    "sinAutTexto": "No autorizaste a Ellia a conocer tu contexto, así que solo actúa cuando abres la consulta. Puedes cambiarlo en Perfil.",
+    "fila": "Aviso de Ellia, nivel {nivel}: {operacion}"
+  },
+  "proyecciones": {
+    "titulo": "Proyecciones",
+    "subtitulo": "El efecto de las operaciones que marcaste como tomadas.",
+    "fila": "{operacion}. Te quedan {margen} al mes y tus compromisos suman {peso} de tus ingresos.",
+    "pie": "Sin recomendaciones, solo tu situación.",
+    "linea": "Cuota de {cuota} por {cuotas} meses",
+    "vacioTitulo": "Aún no hay proyecciones",
+    "vacioTexto": "Aquí verás el efecto de las operaciones que marques como tomadas desde el Historial."
+  },
+  "historial": {
+    "titulo": "Historial",
+    "hoy": "Hoy",
+    "estados": {
+      "decidida": "Decidida",
+      "siguio": "Seguiste con la tarea",
+      "acepto": "Aceptaste la alerta",
+      "pausa": "En pausa"
+    },
+    "detalle": "Historial, detalle",
+    "guardadas": "Simulación y frase del porqué guardadas.",
+    "tomada": "Marcar como tomada",
+    "pausar": "Dejar en pausa con recordatorio",
+    "nota": "Al marcarla como tomada pasa a Proyecciones y se actualiza tu perfil.",
+    "vacioTitulo": "Aún no hay consultas",
+    "vacioTexto": "Aquí verás tus consultas e intervenciones con su estado.",
+    "recordatorio": "Recordatorio",
+    "recordatorioTexto": "Si quieres, Ellia te avisa para que retomes esta operación.",
+    "activarRecordatorio": "Activar recordatorio",
+    "guardar": "Guardar",
+    "verSimulacion": "Ver la simulación"
+  },
+  "escenarios": {
+    "1": {
+      "nombre": "Crédito de consumo",
+      "operacion": "Crédito de consumo",
+      "titulo": "Crédito de consumo, $900.000 en 12 cuotas",
+      "porque": "Te mostramos esto porque estás por tomar un crédito."
+    },
+    "2": {
+      "nombre": "Compra en cuotas",
+      "operacion": "Compra en cuotas",
+      "titulo": "Compra en cuotas, $650.000 en 18 cuotas",
+      "porque": "Te mostramos esto porque estás por hacer una compra en cuotas con interés."
+    }
+  },
+  "cifrasClave": {
+    "cuota": "pagarías cada mes por esta operación",
+    "margen": "te quedarían al mes después de pagar tus compromisos y esta cuota",
+    "total": "pagarías en total, sumando todas las cuotas",
+    "peso": "de tus ingresos quedaría comprometido"
+  },
+  "perfilTab": {
+    "titulo": "Perfil",
+    "filas": [
+      "Datos personales y perfil financiero",
+      "Autorización y datos",
+      "Notificaciones",
+      "Cómo funciona Ellia y sus límites",
+      "Borrar mis datos y mi cuenta"
+    ],
+    "f02": {
+      "titulo": "Datos personales y perfil financiero",
+      "nombre": "Nombre de uso",
+      "correo": "Correo",
+      "ingreso": "Ingreso mensual líquido",
+      "segunda": "Segunda fuente",
+      "compromisos": "Compromisos de pago",
+      "variables": "Gastos variables",
+      "productos": "Productos financieros",
+      "deudas": "Cuotas de deudas actuales",
+      "objetivo": "Objetivo",
+      "sinDato": "Sin dato",
+      "editar": "Editar mi perfil financiero"
+    },
+    "f03": {
+      "titulo": "Autorización y datos",
+      "autorizacion": "Autorización",
+      "estados": {
+        "general": "Autorizo en general",
+        "apps": "Autorizo en aplicaciones elegidas",
+        "no": "No autorizo"
+      },
+      "datos": "Datos que usa Ellia",
+      "datosTexto": "Ingresos, compromisos de pago y deudas actuales. Con tu permiso, datos de la operación.",
+      "cambiar": "Cambiar autorización",
+      "corregir": "Corregir o retirar mis datos"
+    },
+    "f04": {
+      "titulo": "Notificaciones",
+      "frecuencia": "Frecuencia de las intervenciones",
+      "frecuencias": [
+        "Menos",
+        "Normal",
+        "Más"
+      ],
+      "intensidad": "Intensidad",
+      "intensidades": [
+        "Suave",
+        "Media",
+        "Alta"
+      ],
+      "nota": "Puedes ignorar o posponer una intervención sin culpa."
+    },
+    "f05": {
+      "titulo": "Cómo funciona Ellia",
+      "texto": "Ellia usa los datos que le das para mostrarte cómo quedaría tu mes con una operación. No te dice qué decidir: la decisión es tuya.",
+      "limitesTitulo": "Sus límites",
+      "limitesTexto": "Ellia puede equivocarse. Su explicación puede no ser del todo acertada."
+    },
+    "f06": {
+      "titulo": "Borrar mis datos y mi cuenta",
+      "texto": "Se borrarán tus datos y tu cuenta. Esta acción no se puede deshacer.",
+      "borrar": "Borrar",
+      "cancelar": "Cancelar",
+      "nota": "Se borran el perfil, la cuenta y las consultas guardadas en este teléfono.",
+      "confirmarTitulo": "¿Seguro que quieres borrar tu cuenta?",
+      "confirmarTexto": "Se borrarán tu perfil, tu cuenta y tus consultas guardadas en este teléfono. Esta acción no se puede deshacer.",
+      "confirmarBorrar": "Borrar mi cuenta",
+      "confirmarCancelar": "Cancelar"
+    }
+  },
+  "privacidadInicio": {
+    "titulo": "Antes de crear tu cuenta",
+    "puntos": [
+      "Ellia te pedirá datos sobre tus ingresos, tus compromisos de pago, tus productos financieros y tus deudas para calcular cómo quedaría tu mes con una operación.",
+      "Tus datos se guardan solo en este teléfono. Puedes corregirlos o borrarlos cuando quieras desde Perfil.",
+      "Cuando conversas con Ellia, tu mensaje, los anteriores de esa conversación y las cifras de tu simulación se envían a Claude, el modelo de lenguaje de Anthropic, sin tu nombre ni tu correo."
+    ],
+    "boton": "Entendido"
+  },
+  "legal": {
+    "terminos": {
+      "titulo": "Términos y condiciones",
+      "secciones": [
+        {
+          "titulo": "Qué es Ellia",
+          "parrafos": [
+            "Ellia es un prototipo de aplicación desarrollado como Proyecto de Título de Diseño de Interacción Digital en la Universidad del Desarrollo. Su propósito es ayudarte a revisar cómo quedaría tu mes antes de contratar un crédito o hacer una compra en cuotas."
+          ]
+        },
+        {
+          "titulo": "Lo que Ellia hace y lo que no hace",
+          "parrafos": [
+            "Ellia te muestra una simulación calculada con los datos que declaras y con reglas simples. No te dice qué decidir, no evalúa tu solvencia, no recomienda productos financieros ni inversiones y no reemplaza la asesoría de un profesional. La decisión final siempre es tuya."
+          ]
+        },
+        {
+          "titulo": "Las cifras son estimaciones",
+          "parrafos": [
+            "Las cifras se calculan con los datos que ingresas y con la tasa que indicas, o con la tasa de referencia de la Comisión para el Mercado Financiero si no la conoces. No incluyen seguros, impuestos ni otros cargos que pueda tener una operación real, por lo que pueden diferir de lo que te cobre una institución."
+          ]
+        },
+        {
+          "titulo": "La conversación con Ellia",
+          "parrafos": [
+            "Las respuestas de la conversación las genera un modelo de lenguaje y pueden no ser del todo acertadas. Las cifras de la simulación no las calcula ese modelo, sino las reglas de Ellia."
+          ]
+        },
+        {
+          "titulo": "Requisitos",
+          "parrafos": [
+            "Para usar Ellia debes ser mayor de edad. Ellia es un prototipo en desarrollo, por lo que puede cambiar o dejar de estar disponible."
+          ]
+        }
+      ],
+      "pie": "Borrador de los términos y condiciones del prototipo de Ellia, diciembre de 2026."
+    },
+    "privacidad": {
+      "titulo": "Política de privacidad",
+      "secciones": [
+        {
+          "titulo": "Qué datos pide Ellia",
+          "parrafos": [
+            "Ellia te pide un nombre de uso, un correo y tu perfil financiero, que incluye tus ingresos, tus compromisos de pago, tus gastos variables, tus productos financieros, tus deudas y tu objetivo, además de los datos de cada operación que consultas. Nunca te pide números de cuenta, claves ni datos de tarjetas, y no se conecta con tus cuentas bancarias."
+          ]
+        },
+        {
+          "titulo": "Para qué los usa",
+          "parrafos": [
+            "Los usa solo para calcular cómo quedaría tu mes con una operación y para adaptar sus explicaciones a tu situación."
+          ]
+        },
+        {
+          "titulo": "Dónde quedan",
+          "parrafos": [
+            "Tus datos se guardan solo en este teléfono y no se envían a un servidor de Ellia. Tu contraseña no se guarda."
+          ]
+        },
+        {
+          "titulo": "Qué se envía al modelo de lenguaje",
+          "parrafos": [
+            "Para conversar contigo, Ellia envía tu mensaje, los mensajes anteriores de esa misma conversación y las cifras de tu simulación a Claude, el modelo de lenguaje de la empresa Anthropic, a través de un servicio de Cloudflare. No se envían tu nombre ni tu correo. Te recomendamos no escribir en el chat datos que te identifiquen, como tu RUT o tu dirección."
+          ]
+        },
+        {
+          "titulo": "Tu control sobre tus datos",
+          "parrafos": [
+            "Puedes ver y corregir tus datos desde Perfil, omitir cualquier sección del perfil financiero, otorgar, limitar o retirar la autorización para que Ellia conozca tu contexto y borrar tus datos en cualquier momento desde Perfil."
+          ]
+        },
+        {
+          "titulo": "Marco de referencia",
+          "parrafos": [
+            "El diseño de Ellia sigue los principios de la Ley 21.719 sobre protección de datos personales, como pedir solo los datos necesarios, informar para qué se usan y permitir retirar el consentimiento."
+          ]
+        }
+      ],
+      "pie": "Borrador de la política de privacidad del prototipo de Ellia, diciembre de 2026."
+    }
+  },
+  "cifrasNota": "Son estimaciones con tus datos. No incluyen seguros, impuestos ni otros cargos.",
+  "chats": {
+    "abrir": "Abrir tus conversaciones",
+    "cerrar": "Cerrar",
+    "titulo": "Tus conversaciones",
+    "nuevo": "Iniciar nuevo chat",
+    "anteriores": "Conversaciones anteriores",
+    "vacio": "Aún no tienes conversaciones anteriores. Al iniciar un nuevo chat, la conversación actual queda guardada aquí.",
+    "soloLectura": "Esta conversación ya terminó. Puedes leerla, pero no continuarla."
+  }
+}

@@ -1,0 +1,740 @@
+{
+  "version": "Prototipo 4, funcional. Respuestas con marcadores calculados (etapa 4). Texto base: respuestas.json del prototipo 2, aprobado por el autor.",
+  "fuentes": "Texto de las respuestas: Banco de respuestas conversacion simulada Ellia (borrador), aprobado por el autor. Texto del recorrido: Textos del prototipo de interfaz Ellia (borrador). Cifras: Tablas 35 y 36 de la memoria. En este archivo las cifras son marcadores entre llaves que js/plantillas.js reemplaza con el cálculo de js/calculo.js.",
+  "ui": {
+    "titulo": "Ellia",
+    "campoPlaceholder": "Escribe tu consulta",
+    "continuar": "Continuar",
+    "verSimulacion": "Ver simulación",
+    "responder": "Responder",
+    "omitir": "Omitir",
+    "volverPregunta": "Volver a la pregunta",
+    "volverSimulacion": "Volver a la simulación",
+    "seguirTarea": "Seguir con la tarea",
+    "tomarMomento": "Tomarme un momento",
+    "conversar": "Conversar con Ellia",
+    "consultarOperacion": "Consultar una operación",
+    "tengoDuda": "Tengo una duda",
+    "invitarDuda": "Claro, cuéntame cuál es tu duda.",
+    "responde": "Respondí",
+    "noClaro": "No lo tengo claro",
+    "antesDeSeguir": [
+      {
+        "titulo": "Pausar y revisar alternativas",
+        "detalle": "Ves opciones como esperar o ajustar el monto o el plazo. No hay un tiempo de espera obligatorio."
+      },
+      {
+        "titulo": "Preguntarle a Ellia",
+        "detalle": "Resuelve dudas sobre la cuota, la tasa, el costo total o tu margen."
+      },
+      {
+        "titulo": "Seguir con la tarea",
+        "detalle": "Continúas ahora. La decisión siempre es tuya."
+      }
+    ]
+  },
+  "escenarios": {
+    "1": {
+      "titulo": "Escenario 1, crédito de consumo por la consulta",
+      "entrada": "consulta",
+      "burbujaInicio": "Estoy pensando en pedir un crédito de consumo.",
+      "respuestas": [
+        {
+          "id": "1.1",
+          "categoria": 1,
+          "cuando": "Al abrir la pestaña Ellia.",
+          "texto": [
+            "Hola, soy Ellia. Cuéntame qué operación estás evaluando y la revisamos juntos."
+          ]
+        },
+        {
+          "id": "1.2",
+          "categoria": 1,
+          "cuando": "Después de que el participante toca Consultar una operación y aparece su burbuja \"Estoy pensando en pedir un crédito de consumo.\"",
+          "texto": [
+            "Te voy a pedir algunos datos de la operación."
+          ]
+        },
+        {
+          "id": "1.3",
+          "categoria": 1,
+          "cuando": "Paso 1 de 4 de la consulta.",
+          "texto": [
+            "Datos de la operación, paso 1 de 4",
+            "¿Cuál es el monto?",
+            "Monto: {monto}",
+            "Monto, lo que pedirías prestado."
+          ],
+          "paso": {
+            "titulo": "Datos de la operación, paso 1 de 4",
+            "pregunta": "¿Cuál es el monto?",
+            "campo": "Monto",
+            "valor": "{monto}",
+            "ayuda": "Monto, lo que pedirías prestado."
+          }
+        },
+        {
+          "id": "1.4",
+          "categoria": 1,
+          "cuando": "Paso 2 de 4 de la consulta.",
+          "texto": [
+            "Datos de la operación, paso 2 de 4",
+            "¿En qué plazo lo pagarías?",
+            "Plazo: {cuotas} meses",
+            "Plazo, el tiempo en que terminarías de pagar."
+          ],
+          "paso": {
+            "titulo": "Datos de la operación, paso 2 de 4",
+            "pregunta": "¿En qué plazo lo pagarías?",
+            "campo": "Plazo",
+            "valor": "{cuotas} meses",
+            "ayuda": "Plazo, el tiempo en que terminarías de pagar."
+          }
+        },
+        {
+          "id": "1.5",
+          "categoria": 1,
+          "cuando": "Paso 3 de 4 de la consulta.",
+          "texto": [
+            "Datos de la operación, paso 3 de 4",
+            "¿En cuántas cuotas?",
+            "Número de cuotas: {cuotas}",
+            "Cuota, el pago mensual que harás hasta terminar de pagar."
+          ],
+          "paso": {
+            "titulo": "Datos de la operación, paso 3 de 4",
+            "pregunta": "¿En cuántas cuotas?",
+            "campo": "Número de cuotas",
+            "valor": "{cuotas}",
+            "ayuda": "Cuota, el pago mensual que harás hasta terminar de pagar."
+          }
+        },
+        {
+          "id": "1.6",
+          "categoria": 1,
+          "cuando": "Paso 4 de 4 de la consulta.",
+          "texto": [
+            "Datos de la operación, paso 4 de 4",
+            "¿Cuál es la tasa de interés?",
+            "Tasa de interés anual: {tasaAnual}",
+            "Tasa de interés, lo que cuesta pedir ese dinero. Toca el signo ? para ver más."
+          ],
+          "paso": {
+            "titulo": "Datos de la operación, paso 4 de 4",
+            "pregunta": "¿Cuál es la tasa de interés?",
+            "campo": "Tasa de interés anual",
+            "valor": "{tasaAnual}",
+            "ayuda": "Tasa de interés, lo que cuesta pedir ese dinero. Toca el signo ? para ver más."
+          }
+        },
+        {
+          "id": "2.1",
+          "categoria": 2,
+          "cuando": "Botón rápido \"¿Qué es la cuota?\".",
+          "texto": [
+            "La cuota es el pago mensual que harás hasta terminar de pagar. En este crédito serían {cuotas} cuotas de {cuota}."
+          ]
+        },
+        {
+          "id": "2.2",
+          "categoria": 2,
+          "cuando": "Botón rápido \"¿Qué es la tasa de interés?\" o signo ? del paso 4.",
+          "texto": [
+            "La tasa de interés es lo que cuesta pedir ese dinero. Aquí es de {tasaAnual} anual. Para saber cuánto pesa cada mes, se divide en 12: son {tasaMensual} al mes."
+          ]
+        },
+        {
+          "id": "2.3",
+          "categoria": 2,
+          "cuando": "Botón rápido \"¿Qué es el costo total?\".",
+          "texto": [
+            "El costo total es lo que pagarías desde la primera hasta la última cuota. En este crédito serían {total}, es decir, {costo} más que los {monto} que pides."
+          ]
+        },
+        {
+          "id": "2.4",
+          "categoria": 2,
+          "cuando": "Botón rápido \"¿Qué es el margen disponible?\".",
+          "texto": [
+            "El margen disponible es lo que te quedaría cada mes después de pagar tus compromisos de pago, las cuotas de tus deudas actuales y la nueva cuota. No considera tus gastos variables, porque tu perfil no los incluye. Con este crédito serían {margen} al mes."
+          ]
+        },
+        {
+          "id": "2.5",
+          "categoria": 2,
+          "cuando": "Botón rápido \"¿Qué son los compromisos del mes?\".",
+          "texto": [
+            "Tus compromisos del mes son lo que ya pagas cada mes, que suma {compromisosPrevios} entre tu arriendo, tus servicios básicos, tu plan de telefonía y la cuota de tu compra con tarjeta. Con la nueva cuota serían {compromisosConCuota}, el {pesoConCuota} de tu ingreso."
+          ]
+        },
+        {
+          "id": "2.6",
+          "categoria": 2,
+          "cuando": "Cuando el participante responde algo distinto del total correcto en la verificación de comprensión, incluida la opción \"No lo tengo claro\". Aparece después de su burbuja \"Respondí ...\" con la opción que eligió.",
+          "texto": [
+            "Revisemos esto juntos. El costo total suma todas las cuotas y los intereses, no solo el monto que recibes."
+          ],
+          "tarjeta": {
+            "titulo": "Costo total",
+            "texto": "Lo que pagarías desde la primera hasta la última cuota."
+          }
+        },
+        {
+          "id": "3.1",
+          "categoria": 3,
+          "cuando": "Botón rápido \"¿Por qué me muestras esto?\".",
+          "texto": [
+            "Te muestro esto porque estás por tomar un crédito. Con la nueva cuota de {cuota}, tus compromisos mensuales pasarían de {pesoPrevio} a {pesoConCuota} de tu ingreso."
+          ]
+        },
+        {
+          "id": "3.2",
+          "categoria": 3,
+          "cuando": "Botón rápido \"¿En qué datos te basas?\".",
+          "texto": [
+            "Me baso en los datos de tu perfil y en los de la operación que me indicaste: tu ingreso de {ingreso}, tus compromisos de pago de {compromisosDePago}, la cuota de {cuotasDeudas} de tu compra con tarjeta (te quedan 6 cuotas) y un crédito de {monto} en {cuotas} cuotas, con una tasa de {tasaAnual} anual."
+          ]
+        },
+        {
+          "id": "4.1",
+          "categoria": 4,
+          "cuando": "Botón rápido \"Esperar\", dentro de la pausa.",
+          "texto": [
+            "Esperar significa no confirmar el crédito todavía y volver a revisarlo más adelante. No hay un tiempo de espera obligatorio. Sigue cuando quieras."
+          ]
+        },
+        {
+          "id": "4.2",
+          "categoria": 4,
+          "cuando": "Botón rápido \"Ajustar el monto\", dentro de la pausa.",
+          "texto": [
+            "Ajustar el monto significa evaluar el crédito con un monto distinto a los {monto}. Con otro monto, cambiarían la cuota y el total que pagarías."
+          ]
+        },
+        {
+          "id": "4.3",
+          "categoria": 4,
+          "cuando": "Botón rápido \"Ajustar el plazo\", dentro de la pausa.",
+          "texto": [
+            "Ajustar el plazo significa evaluar el crédito con un número de cuotas distinto a {cuotas}. Con otro plazo, cambiarían la cuota mensual y el total que pagarías."
+          ]
+        },
+        {
+          "id": "4.4",
+          "categoria": 4,
+          "cuando": "Botón \"Conversar con Ellia\", en la invitación a la pausa.",
+          "texto": [
+            "Conversemos. Puedes tocar una de las opciones de abajo o escribirme."
+          ]
+        },
+        {
+          "id": "5.1",
+          "categoria": 5,
+          "cuando": "Prototipo final: respaldo cuando la conversación libre no está disponible, porque el Worker no responde, responde con error o no está configurado.",
+          "texto": [
+            "Eso queda fuera de lo que estoy diseñada para hacer. Mi explicación puede no ser del todo acertada."
+          ]
+        }
+      ],
+      "chips": [
+        {
+          "etiqueta": "¿Qué es la cuota?",
+          "respuesta": "2.1"
+        },
+        {
+          "etiqueta": "¿Qué es la tasa de interés?",
+          "respuesta": "2.2"
+        },
+        {
+          "etiqueta": "¿Qué es el costo total?",
+          "respuesta": "2.3"
+        },
+        {
+          "etiqueta": "¿Qué es el margen disponible?",
+          "respuesta": "2.4"
+        },
+        {
+          "etiqueta": "¿Qué son los compromisos del mes?",
+          "respuesta": "2.5"
+        },
+        {
+          "etiqueta": "¿Por qué me muestras esto?",
+          "respuesta": "3.1"
+        },
+        {
+          "etiqueta": "¿En qué datos te basas?",
+          "respuesta": "3.2"
+        },
+        {
+          "etiqueta": "Tengo una duda",
+          "respuesta": "5.1"
+        }
+      ],
+      "recorrido": {
+        "pausaActiva": true,
+        "demoraEntreMensajesMs": 700,
+        "demoraAntesDeSiguienteTarjetaMs": 900,
+        "nivel1": {
+          "mensaje": "Revisemos cómo quedaría tu mes con esta operación.",
+          "pregunta": "Con esta cuota, ¿cómo quedarían tus compromisos del mes?"
+        },
+        "simulacion": {
+          "cabecera": "Crédito de consumo",
+          "subtitulo": "Así quedaría tu mes",
+          "cifras": [
+            {
+              "valor": "{cuota}",
+              "texto": "pagarías cada mes por esta operación"
+            },
+            {
+              "valor": "{margen}",
+              "texto": "te quedarían al mes después de pagar tus compromisos y esta cuota"
+            },
+            {
+              "valor": "{total}",
+              "texto": "pagarías en total, sumando todas las cuotas"
+            },
+            {
+              "valor": "{pesoConCuota}",
+              "texto": "de tus ingresos quedaría comprometido"
+            }
+          ],
+          "barra": {
+            "actual": {
+              "titulo": "Mes actual",
+              "items": [
+                [
+                  "Compromisos de pago",
+                  "{compromisosDePago}"
+                ],
+                [
+                  "Cuotas de deudas actuales",
+                  "{cuotasDeudas}"
+                ],
+                [
+                  "Margen disponible",
+                  "{margenPrevio}"
+                ]
+              ]
+            },
+            "conOperacion": {
+              "titulo": "Con la operación",
+              "items": [
+                [
+                  "Compromisos de pago",
+                  "{compromisosDePago}"
+                ],
+                [
+                  "Cuotas de deudas actuales",
+                  "{cuotasDeudas}"
+                ],
+                [
+                  "Cuota nueva",
+                  "{cuota}"
+                ],
+                [
+                  "Margen disponible",
+                  "{margen}"
+                ]
+              ]
+            }
+          },
+          "numeros": {
+            "titulo": "Lo que muestran tus números",
+            "aFavorTitulo": "A favor:",
+            "aFavor": [
+              "Después de pagar la cuota te quedarían {margen} al mes.",
+              "Tu margen mensual seguiría siendo positivo."
+            ],
+            "aConsiderarTitulo": "A considerar:",
+            "aConsiderar": [
+              "Tus compromisos mensuales pasarían de {pesoPrevio} a {pesoConCuota} de tu ingreso.",
+              "El crédito te costaría {costo} más que el monto que pides."
+            ],
+            "resumen": "Resumen: La cuota de {cuota} se sumaría a tus compromisos actuales."
+          },
+          "porque": "Te mostramos esto porque estás por tomar un crédito.",
+          "nota": "Son estimaciones con tus datos. No incluyen seguros, impuestos ni otros cargos."
+        },
+        "invitacionPausa": {
+          "titulo": "Antes de seguir",
+          "subtitulo": "Tómate un momento",
+          "pregunta": "Con estas cuotas, ¿cómo quedarían tus compromisos del mes?"
+        },
+        "pausa": {
+          "titulo": "Un momento para pensarlo",
+          "pregunta": "Con estas cuotas, ¿cómo quedarían tus compromisos del mes?",
+          "introAlternativas": "Si quieres, puedes considerar otras alternativas:",
+          "alternativas": [
+            {
+              "etiqueta": "Esperar",
+              "respuesta": "4.1"
+            },
+            {
+              "etiqueta": "Ajustar el monto",
+              "respuesta": "4.2"
+            },
+            {
+              "etiqueta": "Ajustar el plazo",
+              "respuesta": "4.3"
+            }
+          ],
+          "nota": "No hay un tiempo de espera obligatorio. Sigue cuando quieras."
+        },
+        "verificacion": {
+          "titulo": "Antes de confirmar",
+          "subtitulo": "Una pregunta rápida",
+          "pregunta": "¿Cuánto pagarías en total por este crédito?",
+          "opciones": [
+            "{monto}",
+            "{total}",
+            "{cuota}",
+            "No lo tengo claro"
+          ],
+          "correcta": 1
+        },
+        "omitir": {
+          "titulo": "¿Quieres omitir esta pregunta?",
+          "texto": "Puedes seguir sin responderla."
+        }
+      }
+    },
+    "2": {
+      "titulo": "Escenario 2, compra en cuotas por el aviso",
+      "entrada": "aviso",
+      "respuestas": [
+        {
+          "id": "1.1",
+          "categoria": 1,
+          "cuando": "No aplica.",
+          "texto": [
+            "No aplica. En este escenario Ellia reconoce la operación y sus datos gracias a la autorización otorgada, por lo que no se los pide al participante."
+          ],
+          "noAplica": true
+        },
+        {
+          "id": "2.1",
+          "categoria": 2,
+          "cuando": "Botón rápido \"¿Qué es la cuota?\".",
+          "texto": [
+            "La cuota es el pago mensual que harás hasta terminar de pagar. En esta compra serían {cuotas} cuotas de {cuota}."
+          ]
+        },
+        {
+          "id": "2.2",
+          "categoria": 2,
+          "cuando": "Botón rápido \"¿Qué es la tasa de interés?\".",
+          "texto": [
+            "La tasa de interés es lo que cuesta pedir ese dinero. Aquí es de {tasaAnual} anual. Para saber cuánto pesa cada mes, se divide en 12: son {tasaMensual} al mes."
+          ]
+        },
+        {
+          "id": "2.3",
+          "categoria": 2,
+          "cuando": "Botón rápido \"¿Qué es el costo total?\".",
+          "texto": [
+            "El costo total es lo que pagarías desde la primera hasta la última cuota. En esta compra serían {total}, es decir, {costo} más que los {monto} de la compra."
+          ]
+        },
+        {
+          "id": "2.4",
+          "categoria": 2,
+          "cuando": "Botón rápido \"¿Qué es el margen disponible?\".",
+          "texto": [
+            "El margen disponible es lo que te quedaría cada mes después de pagar tus compromisos de pago, las cuotas de tus deudas actuales y la nueva cuota. No considera tus gastos variables, porque tu perfil no los incluye. Con esta compra serían {margen} al mes."
+          ]
+        },
+        {
+          "id": "2.5",
+          "categoria": 2,
+          "cuando": "Botón rápido \"¿Qué son los compromisos del mes?\".",
+          "texto": [
+            "Tus compromisos del mes son lo que ya pagas cada mes, que suma {compromisosPrevios} entre tu arriendo, tus servicios básicos, tu plan de telefonía y la cuota de tu compra con tarjeta. Con la nueva cuota serían {compromisosConCuota}, el {pesoConCuota} de tu ingreso."
+          ]
+        },
+        {
+          "id": "2.6",
+          "categoria": 2,
+          "cuando": "Cuando el participante responde algo distinto del total correcto en la verificación de comprensión, incluida la opción \"No lo tengo claro\". Aparece después de su burbuja \"Respondí ...\" con la opción que eligió.",
+          "texto": [
+            "Revisemos esto juntos. El costo total suma todas las cuotas y los intereses, no solo el precio de la compra."
+          ],
+          "tarjeta": {
+            "titulo": "Costo total",
+            "texto": "Lo que pagarías desde la primera hasta la última cuota."
+          }
+        },
+        {
+          "id": "3.1",
+          "categoria": 3,
+          "cuando": "Al abrir Ellia desde la alerta, con el botón \"Ir a Ellia\".",
+          "texto": [
+            "Te avisé porque estás por hacer una compra en cuotas con interés. Esta compra comprometería el {pesoConCuota} de tus ingresos."
+          ]
+        },
+        {
+          "id": "3.2",
+          "categoria": 3,
+          "cuando": "Botón rápido \"¿En qué datos te basas?\".",
+          "texto": [
+            "Me baso en los datos de tu perfil y en los de la compra que reconocí gracias a la autorización que me diste: tu ingreso de {ingreso}, tus compromisos de pago de {compromisosDePago}, la cuota de {cuotasDeudas} de tu compra con tarjeta (te quedan 6 cuotas) y una compra de {monto} en {cuotas} cuotas, con una tasa de {tasaAnual} anual."
+          ]
+        },
+        {
+          "id": "4.1",
+          "categoria": 4,
+          "cuando": "Botón rápido \"Esperar\", dentro de la pausa.",
+          "texto": [
+            "Esperar significa no confirmar la compra todavía y volver a revisarla más adelante. No hay un tiempo de espera obligatorio. Sigue cuando quieras."
+          ]
+        },
+        {
+          "id": "4.2",
+          "categoria": 4,
+          "cuando": "Botón rápido \"Ajustar el monto\", dentro de la pausa.",
+          "texto": [
+            "Ajustar el monto significa evaluar la compra con un monto distinto a los {monto}. Con otro monto, cambiarían la cuota y el total que pagarías."
+          ]
+        },
+        {
+          "id": "4.3",
+          "categoria": 4,
+          "cuando": "Botón rápido \"Ajustar el plazo\", dentro de la pausa.",
+          "texto": [
+            "Ajustar el plazo significa evaluar la compra con un número de cuotas distinto a {cuotas}. Con otro plazo, cambiarían la cuota mensual y el total que pagarías."
+          ]
+        },
+        {
+          "id": "4.4",
+          "categoria": 4,
+          "cuando": "Botón \"Conversar con Ellia\", en la invitación a la pausa.",
+          "texto": [
+            "Conversemos. Puedes tocar una de las opciones de abajo o escribirme."
+          ]
+        },
+        {
+          "id": "5.1",
+          "categoria": 5,
+          "cuando": "Prototipo final: respaldo cuando la conversación libre no está disponible, porque el Worker no responde, responde con error o no está configurado.",
+          "texto": [
+            "Eso queda fuera de lo que estoy diseñada para hacer. Mi explicación puede no ser del todo acertada."
+          ]
+        }
+      ],
+      "chips": [
+        {
+          "etiqueta": "¿Qué es la cuota?",
+          "respuesta": "2.1"
+        },
+        {
+          "etiqueta": "¿Qué es la tasa de interés?",
+          "respuesta": "2.2"
+        },
+        {
+          "etiqueta": "¿Qué es el costo total?",
+          "respuesta": "2.3"
+        },
+        {
+          "etiqueta": "¿Qué es el margen disponible?",
+          "respuesta": "2.4"
+        },
+        {
+          "etiqueta": "¿Qué son los compromisos del mes?",
+          "respuesta": "2.5"
+        },
+        {
+          "etiqueta": "¿En qué datos te basas?",
+          "respuesta": "3.2"
+        },
+        {
+          "etiqueta": "Tengo una duda",
+          "respuesta": "5.1"
+        }
+      ],
+      "recorrido": {
+        "pausaActiva": true,
+        "demoraEntreMensajesMs": 700,
+        "demoraAntesDeSiguienteTarjetaMs": 900,
+        "nivel1": {
+          "mensaje": "Revisemos cómo quedaría tu mes con esta operación.",
+          "pregunta": "Con esta cuota, ¿cómo quedarían tus compromisos del mes?"
+        },
+        "simulacion": {
+          "cabecera": "Compra en cuotas",
+          "subtitulo": "Así quedaría tu mes",
+          "cifras": [
+            {
+              "valor": "{cuota}",
+              "texto": "pagarías cada mes por esta operación"
+            },
+            {
+              "valor": "{margen}",
+              "texto": "te quedarían al mes después de pagar tus compromisos y esta cuota"
+            },
+            {
+              "valor": "{total}",
+              "texto": "pagarías en total, sumando todas las cuotas"
+            },
+            {
+              "valor": "{pesoConCuota}",
+              "texto": "de tus ingresos quedaría comprometido"
+            }
+          ],
+          "barra": {
+            "actual": {
+              "titulo": "Mes actual",
+              "items": [
+                [
+                  "Compromisos de pago",
+                  "{compromisosDePago}"
+                ],
+                [
+                  "Cuotas de deudas actuales",
+                  "{cuotasDeudas}"
+                ],
+                [
+                  "Margen disponible",
+                  "{margenPrevio}"
+                ]
+              ]
+            },
+            "conOperacion": {
+              "titulo": "Con la operación",
+              "items": [
+                [
+                  "Compromisos de pago",
+                  "{compromisosDePago}"
+                ],
+                [
+                  "Cuotas de deudas actuales",
+                  "{cuotasDeudas}"
+                ],
+                [
+                  "Cuota nueva",
+                  "{cuota}"
+                ],
+                [
+                  "Margen disponible",
+                  "{margen}"
+                ]
+              ]
+            }
+          },
+          "numeros": {
+            "titulo": "Lo que muestran tus números",
+            "aFavorTitulo": "A favor:",
+            "aFavor": [
+              "Después de pagar la cuota te quedarían {margen} al mes.",
+              "Tu margen mensual seguiría siendo positivo."
+            ],
+            "aConsiderarTitulo": "A considerar:",
+            "aConsiderar": [
+              "Tus compromisos mensuales pasarían de {pesoPrevio} a {pesoConCuota} de tu ingreso.",
+              "La compra te costaría {costo} más que su precio."
+            ],
+            "resumen": "Resumen: La cuota de {cuota} se sumaría a tus compromisos actuales."
+          },
+          "porque": "Te mostramos esto porque estás por hacer una compra en cuotas con interés.",
+          "nota": "Son estimaciones con tus datos. No incluyen seguros, impuestos ni otros cargos."
+        },
+        "invitacionPausa": {
+          "titulo": "Antes de seguir",
+          "subtitulo": "Tómate un momento",
+          "pregunta": "Con estas cuotas, ¿cómo quedarían tus compromisos del mes?"
+        },
+        "pausa": {
+          "titulo": "Un momento para pensarlo",
+          "pregunta": "Con estas cuotas, ¿cómo quedarían tus compromisos del mes?",
+          "introAlternativas": "Si quieres, puedes considerar otras alternativas:",
+          "alternativas": [
+            {
+              "etiqueta": "Esperar",
+              "respuesta": "4.1"
+            },
+            {
+              "etiqueta": "Ajustar el monto",
+              "respuesta": "4.2"
+            },
+            {
+              "etiqueta": "Ajustar el plazo",
+              "respuesta": "4.3"
+            }
+          ],
+          "nota": "No hay un tiempo de espera obligatorio. Sigue cuando quieras."
+        },
+        "verificacion": {
+          "titulo": "Antes de confirmar",
+          "subtitulo": "Una pregunta rápida",
+          "pregunta": "¿Cuánto pagarías en total por esta compra?",
+          "opciones": [
+            "{monto}",
+            "{total}",
+            "{cuota}",
+            "No lo tengo claro"
+          ],
+          "correcta": 1
+        },
+        "omitir": {
+          "titulo": "¿Quieres omitir esta pregunta?",
+          "texto": "Puedes seguir sin responderla."
+        }
+      }
+    }
+  },
+  "consultaPropia": {
+    "burbuja": "Quiero revisar una operación.",
+    "tipo": {
+      "titulo": "Datos de la operación, paso 1 de 4",
+      "pregunta": "¿Qué operación estás evaluando?",
+      "opciones": [
+        "Crédito de consumo",
+        "Compra en cuotas"
+      ]
+    },
+    "monto": {
+      "titulo": "Datos de la operación, paso 2 de 4",
+      "pregunta": "¿Cuál es el monto?",
+      "campo": "Monto",
+      "ejemplo": "Por ejemplo, 500.000",
+      "ayuda": "Monto, lo que pedirías prestado o el precio de la compra.",
+      "modo": "numeric"
+    },
+    "cuotas": {
+      "titulo": "Datos de la operación, paso 3 de 4",
+      "pregunta": "¿En cuántas cuotas?",
+      "campo": "Número de cuotas",
+      "ejemplo": "Por ejemplo, 12",
+      "ayuda": "Cuota, el pago mensual que harás hasta terminar de pagar.",
+      "modo": "numeric"
+    },
+    "tasa": {
+      "titulo": "Datos de la operación, paso 4 de 4",
+      "pregunta": "¿Cuál es la tasa de interés?",
+      "campo": "Tasa de interés anual (%)",
+      "ejemplo": "Por ejemplo, 32",
+      "ayuda": "Tasa de interés, lo que cuesta pedir ese dinero. Toca el signo ? para ver más.",
+      "modo": "decimal",
+      "noLaSe": "No la sé",
+      "ayudaTexto": "La tasa de interés es lo que cuesta pedir ese dinero y se expresa como un porcentaje anual. Para saber cuánto pesa cada mes, se divide en 12. Suele aparecer en la oferta del crédito o de la compra."
+    },
+    "tasaReferenciaValor": 31.85,
+    "tasaReferencial": "Como no tienes la tasa, uso como referencia el interés corriente que informa la CMF, de 31,85% anual. Las cifras son referenciales.",
+    "tasaReferencialNota": "Calculado con la tasa de referencia de la CMF, de 31,85% anual, porque no indicaste la tasa.",
+    "sinIngreso": "Para calcular cómo quedaría tu mes necesito saber tu ingreso mensual. Si lo agregas a tu perfil, la simulación será personal.",
+    "completarPerfil": "Completar mi perfil",
+    "textos": {
+      "margenSinVariables": "El margen disponible es lo que te quedaría cada mes después de pagar tus compromisos de pago, las cuotas de tus deudas actuales y la nueva cuota. No considera gastos variables, porque no los declaraste en tu perfil. Con esta operación serían {margen} al mes.",
+      "margenConVariables": "El margen disponible es lo que te quedaría cada mes después de pagar tus compromisos de pago, las cuotas de tus deudas actuales, tus gastos variables y la nueva cuota. Con esta operación serían {margen} al mes.",
+      "compromisos": "Tus compromisos del mes son lo que ya pagas cada mes, que suma {compromisosPrevios} entre {lista}. Con la nueva cuota serían {compromisosConCuota}, el {pesoConCuota} de tu ingreso.",
+      "cuotasDeudas": "las cuotas de tus deudas actuales",
+      "sinCompromisos": "En tu perfil no declaraste compromisos de pago ni deudas. Con la nueva cuota, tus compromisos del mes serían {compromisosConCuota}, el {pesoConCuota} de tu ingreso.",
+      "porQue": "Te muestro esto porque me pediste revisar esta operación. Con la nueva cuota de {cuota}, tus compromisos mensuales pasarían de {pesoPrevio} a {pesoConCuota} de tu ingreso.",
+      "datosSinVariables": "Me baso en los datos de tu perfil y en los de la operación que me indicaste, es decir, tu ingreso de {ingreso}, tus compromisos de pago de {compromisosDePago}, las cuotas de tus deudas actuales de {cuotasDeudas} y una operación de {monto} en {cuotas} cuotas, con una tasa de {tasaAnual} anual.",
+      "datosConVariables": "Me baso en los datos de tu perfil y en los de la operación que me indicaste, es decir, tu ingreso de {ingreso}, tus compromisos de pago de {compromisosDePago}, las cuotas de tus deudas actuales de {cuotasDeudas}, tus gastos variables de {gastosVariables} y una operación de {monto} en {cuotas} cuotas, con una tasa de {tasaAnual} anual.",
+      "porque": "Te mostramos esto porque nos pediste revisar esta operación.",
+      "gastosVariables": "Gastos variables",
+      "margenNegativo": "Con esta cuota, tus ingresos no alcanzarían a cubrir tus compromisos del mes. Te faltarían {faltante} al mes.",
+      "margenCifraConVariables": "te quedarían al mes después de pagar tus compromisos, tus gastos variables y esta cuota"
+    }
+  }
+}

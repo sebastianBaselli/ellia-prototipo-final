@@ -1,0 +1,45 @@
+{
+  "version": "Prototipo 4, funcional. Borrador v0.1 (etapa 2: datos y cálculo)",
+  "fuente": "Tabla 35 de la memoria (10.2). Valores ilustrativos definidos en el proyecto. Los campos en null están marcados como [por definir] en el documento Textos del prototipo de interfaz Ellia (borrador) y no se inventan.",
+  "perfil": {
+    "ocupacionResidencia": "Trabajador dependiente, residente en la Región Metropolitana",
+    "ingresoMensualLiquido": 750000,
+    "tipoIngresos": null,
+    "periodicidadIngresos": null,
+    "compromisosDePago": [
+      { "tipo": "Arriendo", "monto": 230000 },
+      { "tipo": "Servicios básicos e internet", "monto": 40000 },
+      { "tipo": "Plan de telefonía", "monto": 15000 }
+    ],
+    "deudasActuales": [
+      {
+        "tipo": "Compra en cuotas con tarjeta",
+        "cuotaMensual": 45000,
+        "cuotasRestantes": 6,
+        "montoTotalAdeudado": null
+      }
+    ],
+    "objetivo": { "descripcion": "Fondo de emergencia", "monto": 600000, "plazoMeses": 12 }
+  },
+  "escenarios": {
+    "1": {
+      "titulo": "Crédito de consumo por la consulta",
+      "tipoOperacion": "Crédito de consumo",
+      "viaEntrada": "consulta",
+      "monto": 900000,
+      "cuotas": 12,
+      "tasaAnualPorcentaje": 32.0,
+      "nivelIntervencion": 3
+    },
+    "2": {
+      "titulo": "Compra en cuotas por el aviso",
+      "tipoOperacion": "Compra en cuotas con interés",
+      "viaEntrada": "aviso",
+      "monto": 650000,
+      "cuotas": 18,
+      "tasaAnualPorcentaje": 38.0,
+      "nivelIntervencion": 3
+    }
+  },
+  "referenciaCMF": "Operaciones no reajustables en moneda nacional de 90 días o más y de hasta 50 UF: interés corriente 31,85% anual y máximo convencional 41,12% anual (CMF, 2026)."
+}
